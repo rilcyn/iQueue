@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iQueue | Real-Time Queue Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="noise-layer"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-orbit">
+          <span class="logo-core"></span>
+          <span class="logo-orbit-ring"></span>
+        </div>
+        <div class="logo-text">
+          <span class="logo-mark">iQueue</span>
+          <span class="logo-sub">Flow Intelligence OS</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item nav-item-active" data-view="overview">
+          <span class="nav-pill"></span>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="ops">
+          <span class="nav-pill"></span>
+          <span>Operations Manager</span>
+        </button>
+        <button class="nav-item" data-view="employee">
+          <span class="nav-pill"></span>
+          <span>Employee View</span>
+        </button>
+        <button class="nav-item" data-view="consumer">
+          <span class="nav-pill"></span>
+          <span>Live Busyness</span>
+        </button>
+        <button class="nav-item" data-view="parking">
+          <span class="nav-pill"></span>
+          <span>Parking Intelligence</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-usage">
+          <span class="mini-label">Live sensors online</span>
+          <div class="mini-bar">
+            <span class="mini-bar-fill"></span>
+          </div>
+          <span class="mini-value">128 / 144</span>
+        </div>
+        <div class="profile-pill">
+          <div class="profile-avatar">RM</div>
+          <div class="profile-meta">
+            <span class="profile-name">Robert • Ops Admin</span>
+            <span class="profile-status">
+              <span class="status-dot"></span>
+              Live in demo mode
+            </span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title">Real-Time Queue Intelligence</h1>
+          <p class="page-subtitle">
+            Explore how iQueue orchestrates people, vehicles, and spaces across the entire experience stack.
+          </p>
+        </div>
+        <div class="topbar-actions">
+          <button class="chip chip-ghost" id="themeToggle">
+            <span class="chip-dot"></span>
+            Toggle theme
+          </button>
+          <button class="chip chip-primary">
+            Launch live demo
+          </button>
+        </div>
+      </header>
+
+      <!-- Overview View -->
+      <section class="view view-active" data-view="overview">
+        <div class="grid grid-overview">
+          <section class="hero-card glass">
+            <div class="hero-left">
+              <h2>See the flow. Fix the bottlenecks.</h2>
+              <p>
+                iQueue fuses LiDAR, radar, and queueing models into a single spatial OS for your venue.
+                Switch between personas to explore how each stakeholder experiences the platform.
+              </p>
+              <div class="hero-meta">
+                <div class="meta-pill">
+                  <span class="meta-label">Latency</span>
+                  <span class="meta-value">~350 ms edge-to-dash</span>
+                </div>
+                <div class="meta-pill">
+                  <span class="meta-label">Spaces tracked</span>
+                  <span class="meta-value">Airports • Stadiums • Campuses • Retail</span>
+                </div>
+                <div class="meta-pill">
+                  <span class="meta-label">Privacy</span>
+                  <span class="meta-value">No faces. No PII. Just flow.</span>
+                </div>
+              </div>
+              <div class="hero-buttons">
+                <button class="btn btn-primary" data-view-jump="ops">Explore Ops Dashboard</button>
+                <button class="btn btn-ghost" data-view-jump="consumer">See Consumer View</button>
+              </div>
+            </div>
+            <div class="hero-right">
+              <div class="orbit-scene">
+                <div class="orbit-center">iQueue</div>
+                <div class="orbit-ring orbit-ring-1">
+                  <span>LiDAR</span>
+                  <span>Radar</span>
+                  <span>Edge AI</span>
+                </div>
+                <div class="orbit-ring orbit-ring-2">
+                  <span>Queues</span>
+                  <span>Parking</span>
+                  <span>Flows</span>
+                  <span>Wait Times</span>
+                </div>
+                <div class="orbit-ring orbit-ring-3">
+                  <span>Ops</span>
+                  <span>Staff</span>
+                  <span>Guests</span>
+                  <span>Execs</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="glass overview-card">
+            <header class="section-header">
+              <h3>Live Demo Snapshot</h3>
+              <span class="tag">Simulated</span>
+            </header>
+            <canvas id="overviewTrafficChart"></canvas>
+          </section>
+
+          <section class="glass overview-card overview-stock">
+            <header class="section-header">
+              <h3>Immersive environment</h3>
+            </header>
+            <p>
+              Picture a dynamic terminal, stadium, or student center: overhead sensors softly pulsing,
+              dashboards glowing with real-time flow rings, and screens showing “Busyness Now” for
+              every space. iQueue is the invisible conductor coordinating it all.
+            </p>
+            <div class="stock-grid">
+              <div class="stock-card">
+                <div class="stock-img crowd"></div>
+                <span>High-density concourse</span>
+              </div>
+              <div class="stock-card">
+                <div class="stock-img cafe"></div>
+                <span>Campus dining waves</span>
+              </div>
+              <div class="stock-card">
+                <div class="stock-img parking"></div>
+                <span>Structured parking flow</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Operations Manager View -->
+      <section class="view" data-view="ops">
+        <div class="view-header">
+          <h2>Operations Control • Command Surface</h2>
+          <p>
+            A multi-venue control room for real-time queue states, predictive wait times, and proactive interventions.
+          </p>
+        </div>
+        <div class="grid grid-ops">
+          <section class="glass span-2">
+            <header class="section-header">
+              <div>
+                <h3>Network Load Map</h3>
+                <p class="section-sub">
+                  Each node is a zone; radius = queue depth, glow = wait-time volatility.
+                </p>
+              </div>
+              <div class="section-actions">
+                <button class="chip chip-ghost small" data-ops-filter="campus">Campus</button>
+                <button class="chip chip-ghost small chip-active" data-ops-filter="stadium">Stadium</button>
+                <button class="chip chip-ghost small" data-ops-filter="airport">Airport</button>
+              </div>
+            </header>
+            <div class="mock-map">
+              <div class="map-node map-node-hot" style="top:18%;left:24%">
+                <span>Main Security</span>
+              </div>
+              <div class="map-node map-node-warm" style="top:42%;left:60%">
+                <span>Gate B12</span>
+              </div>
+              <div class="map-node map-node-cool" style="top:70%;left:36%">
+                <span>Check-in North</span>
+              </div>
+              <div class="map-node map-node-warm" style="top:30%;left:78%">
+                <span>Food Court</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="glass">
+            <header class="section-header">
+              <h3>Global KPIs</h3>
+            </header>
+            <div class="metric-grid">
+              <div class="metric">
+                <span class="metric-label">Avg wait (system)</span>
+                <span class="metric-value">4.7 min</span>
+                <span class="metric-trend good">▼ -18% vs. yesterday</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">At-risk queues</span>
+                <span class="metric-value">3</span>
+                <span class="metric-trend warn">▲ +1 in last 15 min</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">SLA compliance</span>
+                <span class="metric-value">92.4%</span>
+                <span class="metric-trend good">▲ +4.1 pts</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Sensor uptime</span>
+                <span class="metric-value">99.3%</span>
+                <span class="metric-trend neutral">Stable</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="glass">
+            <header class="section-header">
+              <h3>Queue Time Distribution</h3>
+            </header>
+            <canvas id="opsWaitChart"></canvas>
+          </section>
+
+          <section class="glass span-2">
+            <header class="section-header">
+              <div>
+                <h3>Interventions Timeline</h3>
+                <p class="section-sub">
+                  Capture how proactive moves ripple across your system.
+                </p>
+              </div>
+            </header>
+            <div class="timeline">
+              <div class="timeline-item">
+                <span class="timeline-time">12:02</span>
+                <div class="timeline-content">
+                  <span class="badge badge-warn">Alert</span>
+                  <p>Gate B12 queue projected to exceed 18 minutes in 9 minutes.</p>
+                  <span class="timeline-meta">Trigger: Predictive congestion model v2.3</span>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-time">12:05</span>
+                <div class="timeline-content">
+                  <span class="badge badge-info">Action</span>
+                  <p>Staff re-routed from Gate A3; opened Lane 2 at B12.</p>
+                  <span class="timeline-meta">Actor: Ops playbook – “Peak Security Surge”</span>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-time">12:18</span>
+                <div class="timeline-content">
+                  <span class="badge badge-good">Impact</span>
+                  <p>Predicted peak reduced from 19 → 8 minutes within 11 minutes.</p>
+                  <span class="timeline-meta">Measured by: λ, μ adjustments in M/M/2 model</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Employee View -->
+      <section class="view" data-view="employee">
+        <div class="view-header">
+          <h2>Employee • On-the-Floor Co-Pilot</h2>
+          <p>
+            Mobile-first cards and micro-interventions to keep each lane balanced and every guest moving.
+          </p>
+        </div>
+
+        <div class="grid grid-employee">
+          <section class="glass">
+            <header class="section-header">
+              <h3>My Lanes</h3>
+              <span class="tag">Shift 11:00–19:00</span>
+            </header>
+            <div class="lane-list">
+              <article class="lane-card lane-hot">
+                <header>
+                  <h4>Lane 4 — North Check-in</h4>
+                  <span class="badge badge-warn">Hot</span>
+                </header>
+                <p>Estimated wait: <strong>11–13 min</strong></p>
+                <div class="lane-meta-row">
+                  <span>Queue length: 17 guests</span>
+                  <span>Throughput: 46 / hr</span>
+                </div>
+                <button class="btn btn-inline">Request backup</button>
+              </article>
+
+              <article class="lane-card lane-normal">
+                <header>
+                  <h4>Lane 2 — Self-Service Assist</h4>
+                  <span class="badge badge-good">Ideal</span>
+                </header>
+                <p>Estimated wait: <strong>3–4 min</strong></p>
+                <div class="lane-meta-row">
+                  <span>Queue length: 6 guests</span>
+                  <span>Throughput: 52 / hr</span>
+                </div>
+                <button class="btn btn-inline ghost">Share best practice</button>
+              </article>
+
+              <article class="lane-card lane-calm">
+                <header>
+                  <h4>Lane 7 — Overflow</h4>
+                  <span class="badge badge-info">Calm</span>
+                </header>
+                <p>Estimated wait: <strong>1–2 min</strong></p>
+                <div class="lane-meta-row">
+                  <span>Queue length: 3 guests</span>
+                  <span>Throughput: 34 / hr</span>
+                </div>
+                <button class="btn btn-inline ghost">Close temporarily</button>
+              </article>
+            </div>
+          </section>
+
+          <section class="glass">
+            <header class="section-header">
+              <h3>Microskills Coach</h3>
+            </header>
+            <ul class="coach-list">
+              <li>
+                <h4>Front-load ID + documents</h4>
+                <p>
+                  Prompt guests 2–3 positions before the counter to have documents ready;
+                  reduces handling time by 6–10 seconds per guest.
+                </p>
+              </li>
+              <li>
+                <h4>Side-step handoff</h4>
+                <p>
+                  Gently shift completed guests to a “clear lane” and free visual space for the next in queue.
+                </p>
+              </li>
+              <li>
+                <h4>Soft triage language</h4>
+                <p>
+                  Use pre-approved phrases when redirecting guests to faster lanes to keep perceived fairness high.
+                </p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="glass span-2">
+            <header class="section-header">
+              <h3>Shift Energy Stream</h3>
+              <p class="section-sub">
+                A dynamic view of how your zone’s busyness feels over the last 90 minutes.
+              </p>
+            </header>
+            <canvas id="employeeEnergyChart"></canvas>
+          </section>
+        </div>
+      </section>
+
+      <!-- Consumer / Busyness View -->
+      <section class="view" data-view="consumer">
+        <div class="view-header">
+          <h2>Consumer • “How busy is it right now?”</h2>
+          <p>
+            A beautiful, public-facing layer that lets guests time their trips and avoid the worst peaks.
+          </p>
+        </div>
+        <div class="grid grid-consumer">
+          <section class="glass span-2">
+            <header class="section-header">
+              <h3>Busyness Map</h3>
+              <div class="section-actions">
+                <button class="chip chip-ghost small chip-active" data-consumer-filter="now">Now</button>
+                <button class="chip chip-ghost small" data-consumer-filter="1h">+1 hr</button>
+                <button class="chip chip-ghost small" data-consumer-filter="today">Today</button>
+              </div>
+            </header>
+            <div class="busyness-grid">
+              <div class="busy-card busy-high">
+                <h4>Security North</h4>
+                <p class="busy-score">Very Busy</p>
+                <p>Est. wait: <strong>17–21 min</strong></p>
+                <p class="busy-tip">Tip: If flexible, come back in ~40 min for a better experience.</p>
+              </div>
+              <div class="busy-card busy-medium">
+                <h4>Food Court</h4>
+                <p class="busy-score">Moderate</p>
+                <p>Est. wait: <strong>7–9 min</strong></p>
+                <p class="busy-tip">Tip: Lines are moving steadily. Best mix of energy + speed.</p>
+              </div>
+              <div class="busy-card busy-low">
+                <h4>Gate B wing</h4>
+                <p class="busy-score">Chill</p>
+                <p>Est. wait: <strong>0–3 min</strong></p>
+                <p class="busy-tip">Tip: Great time for a quick coffee or restroom break.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="glass">
+            <header class="section-header">
+              <h3>Best Time to Arrive Today</h3>
+            </header>
+            <canvas id="consumerArrivalChart"></canvas>
+          </section>
+
+          <section class="glass">
+            <header class="section-header">
+              <h3>Privacy in Plain Language</h3>
+            </header>
+            <p>
+              iQueue never records faces or personal details. Our sensors only see anonymous shapes and
+              motion—enough to measure flow, never enough to identify you.
+            </p>
+            <ul class="privacy-list">
+              <li>No video storage or playback.</li>
+              <li>All processing is done on secure edge devices.</li>
+              <li>We analyze flows, not individuals.</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <!-- Parking View -->
+      <section class="view" data-view="parking">
+        <div class="view-header">
+          <h2>Parking • Vehicles as Moving Queues</h2>
+          <p>
+            Turn ramps, entry gates, and curbside pickup into orchestrated, predictable flows.
+          </p>
+        </div>
+        <div class="grid grid-parking">
+          <section class="glass span-2">
+            <header class="section-header">
+              <h3>Deck Occupancy & Flow</h3>
+              <div class="section-actions">
+                <button class="chip chip-ghost small chip-active" data-parking-filter="deck-a">Deck A</button>
+                <button class="chip chip-ghost small" data-parking-filter="deck-b">Deck B</button>
+                <button class="chip chip-ghost small" data-parking-filter="surface">Surface Lot</button>
+              </div>
+            </header>
+            <div class="parking-main">
+              <div class="parking-occupancy">
+                <div class="occupancy-ring">
+                  <div class="occupancy-core">
+                    <span>Deck A</span>
+                    <strong>82% full</strong>
+                    <span>Spots remaining: 94</span>
+                  </div>
+                </div>
+                <div class="occupancy-legend">
+                  <div><span class="dot dot-low"></span>0–40% • Plenty</div>
+                  <div><span class="dot dot-med"></span>40–75% • Healthy</div>
+                  <div><span class="dot dot-high"></span>75%+ • Tight</div>
+                </div>
+              </div>
+              <div class="parking-chart-wrap">
+                <canvas id="parkingFlowChart"></canvas>
+              </div>
+            </div>
+          </section>
+
+          <section class="glass">
+            <header class="section-header">
+              <h3>Curbside Pulse</h3>
+            </header>
+            <ul class="curb-list">
+              <li>
+                <span class="curb-label">Avg dwell time</span>
+                <span class="curb-value">6.2 min</span>
+              </li>
+              <li>
+                <span class="curb-label">Vehicles in queue</span>
+                <span class="curb-value">5</span>
+              </li>
+              <li>
+                <span class="curb-label">Gate throughput</span>
+                <span class="curb-value">118 / hr</span>
+              </li>
+              <li>
+                <span class="curb-label">Predicted surge</span>
+                <span class="curb-value">In 27 min</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="glass">
+            <header class="section-header">
+              <h3>Wayfinding Suggestions</h3>
+            </header>
+            <p>
+              iQueue can publish API feeds directly to signage, mobile apps, and kiosks to route drivers
+              to the best deck in real time.
+            </p>
+            <ul class="wayfinding-list">
+              <li>“Deck B – 210 spots • 2 min drive”</li>
+              <li>“North Lot – Almost full • try South Annex”</li>
+              <li>“Express Lane – curbside only • 10 min max”</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
